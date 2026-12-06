@@ -196,9 +196,10 @@ function initPortraitCanvas() {
           const py = y * step + step * 0.5;
           const isLight = document.documentElement.getAttribute("data-theme") === "light";
           const tone = isLight
-            ? Math.max(15, Math.floor(145 - lum * 130))
+            ? Math.max(10, Math.floor(68 - lum * 58))
             : Math.min(255, Math.floor(115 + lum * 140));
-          const blue = isLight ? tone + 8 : Math.min(255, tone + 14);
+          const blue = isLight ? tone + 6 : Math.min(255, tone + 14);
+          const alpha = isLight ? 0.62 + lum * 0.38 : 0.34 + lum * 0.66;
           tiles.push({
             ox: px,
             oy: py,
@@ -206,8 +207,8 @@ function initPortraitCanvas() {
             y: py + (Math.random() - 0.5) * 110,
             vx: (Math.random() - 0.5) * 2.2,
             vy: -(0.8 + Math.random() * 2.4),
-            size: Math.max(1.8, (step - 1.0) * (0.45 + lum * 0.55)),
-            color: `rgba(${tone}, ${Math.min(255, tone + 5)}, ${blue}, ${0.34 + lum * 0.66})`
+            size: Math.max(1.8, (step - (isLight ? 0.7 : 1.0)) * (0.48 + lum * 0.52)),
+            color: `rgba(${tone}, ${Math.min(255, tone + 4)}, ${blue}, ${alpha})`
           });
         }
       }
