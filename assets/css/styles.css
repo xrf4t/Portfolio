@@ -21,6 +21,151 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
+/* Light Mode Theme Overrides */
+html[data-theme="light"] {
+  --bg: #f6f4ef;
+  --bg-stack: #ece8df;
+  --bg-frame: #e5e0d5;
+  --bg-card: #ffffff;
+  --accent: #16150f;
+  --accent-hover: #2c2a22;
+  --accent-contrast: #f6f4ef;
+  --surface-lit: #16150f;
+  --surface-lit-ink: #f6f4ef;
+  --surface-lit-ink-soft: #d6d1c6;
+  --text: #141416;
+  --text-gray: #374151;
+  --text-muted: #4b5563;
+  --text-dim: #6b7280;
+  --border: rgba(20, 20, 22, 0.12);
+  --border-strong: rgba(20, 20, 22, 0.25);
+}
+
+html[data-theme="light"] .gradient-heading {
+  background: linear-gradient(180deg, #111114 0%, #374151 58%, #9ca3af 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html[data-theme="light"] .navbar.scrolled {
+  background: rgba(246, 244, 239, 0.85);
+  border-bottom-color: rgba(20, 20, 22, 0.1);
+}
+
+html[data-theme="light"] .nav-brand,
+html[data-theme="light"] .nav-toggle,
+html[data-theme="light"] .hero-role,
+html[data-theme="light"] .contact-val,
+html[data-theme="light"] .bio-card strong {
+  color: #141416;
+}
+
+html[data-theme="light"] .mobile-menu {
+  background: rgba(246, 244, 239, 0.98);
+}
+
+html[data-theme="light"] .hero {
+  background: radial-gradient(circle, #ffffff 0%, #e6e1d6 82%);
+}
+
+html[data-theme="light"] .hero-veil {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+html[data-theme="light"] .arrow-circle-btn,
+html[data-theme="light"] .hero-contact-pill {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(20, 20, 22, 0.25);
+  color: #141416;
+}
+
+html[data-theme="light"] .bio-card,
+html[data-theme="light"] .shelf-panel,
+html[data-theme="light"] .shelf-right,
+html[data-theme="light"] .contact-card {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(20, 20, 22, 0.12);
+}
+
+html[data-theme="light"] .stack-pill,
+html[data-theme="light"] .avail-pill,
+html[data-theme="light"] .social-circle {
+  background: rgba(20, 20, 22, 0.04);
+  border-color: rgba(20, 20, 22, 0.14);
+  color: #1f2937;
+}
+
+html[data-theme="light"] .services-list,
+html[data-theme="light"] .service-row {
+  border-color: rgba(20, 20, 22, 0.16);
+}
+
+html[data-theme="light"] .btn-ghost-pill,
+html[data-theme="light"] .shelf-btn-outline {
+  border-color: rgba(20, 20, 22, 0.3);
+  color: #141416;
+}
+
+html[data-theme="light"] .btn-ghost-pill:hover {
+  background: #141416;
+  color: #f6f4ef;
+}
+
+html[data-theme="light"] .shelf-btn-primary {
+  color: #f6f4ef;
+}
+
+html[data-theme="light"] .shelf-media {
+  background: #f0ece3;
+}
+
+html[data-theme="light"] .play-canvas-box {
+  background: #ebe6db;
+  border-color: rgba(20, 20, 22, 0.15);
+}
+
+html[data-theme="light"] .play-caption {
+  color: #141416;
+}
+
+html[data-theme="light"] .contact-section {
+  background: #f6f4ef;
+}
+
+html[data-theme="light"] .modal-box {
+  background: #ffffff;
+  border-color: rgba(20, 20, 22, 0.2);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 200ms ease, border-color 200ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+}
+
+.theme-toggle-mobile {
+  display: inline-flex;
+}
+
+@media (min-width: 768px) {
+  .theme-toggle-mobile { display: none; }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
