@@ -384,7 +384,7 @@ shelfBars.forEach((bar, i) => {
   });
 });
 
-// 2-Row HELLO / WORLD Pixel Brick-Breaker Game
+// 3-Row IRFAT / HOSSAIN / AKIB Pixel Brick-Breaker Game
 function initGame() {
   const canvas = document.getElementById("game-canvas");
   const playBtn = document.getElementById("game-play-btn");
@@ -394,13 +394,17 @@ function initGame() {
   canvas.height = 540;
 
   const FONT = {
-    H: ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
-    E: ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
-    L: ["10000", "10000", "10000", "10000", "10000", "10000", "11111"],
-    O: ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
-    W: ["10001", "10001", "10001", "10101", "10101", "11011", "10001"],
+    I: ["11111", "00100", "00100", "00100", "00100", "00100", "11111"],
     R: ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
-    D: ["11110", "10001", "10001", "10001", "10001", "10001", "11110"]
+    F: ["11111", "10000", "10000", "11110", "10000", "10000", "10000"],
+    A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
+    T: ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+    H: ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
+    O: ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
+    S: ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
+    N: ["10001", "11001", "10101", "10011", "10001", "10001", "10001"],
+    K: ["10001", "10010", "10100", "11000", "10100", "10010", "10001"],
+    B: ["11110", "10001", "10001", "11110", "10001", "10001", "11110"]
   };
 
   let bricks = [];
@@ -408,18 +412,18 @@ function initGame() {
   let paddleX = 400;
   const paddleW = 160;
   const paddleH = 10;
-  let ball = { x: 480, y: 450, dx: 4.5, dy: -4.5, r: 7 };
+  let ball = { x: 480, y: 465, dx: 4.5, dy: -4.5, r: 7 };
 
   function buildWordBricks() {
     bricks = [];
-    const cell = 14;
+    const cell = 11;
     const gap = 3;
     const step = cell + gap;
-    const words = ["HELLO", "WORLD"];
+    const words = ["IRFAT", "HOSSAIN", "AKIB"];
     words.forEach((word, rowIdx) => {
       const totalCols = word.length * 6 - 1;
       const startX = (canvas.width - totalCols * step) / 2;
-      const startY = 82 + rowIdx * (7 * step + 34);
+      const startY = 46 + rowIdx * (7 * step + 26);
       for (let li = 0; li < word.length; li++) {
         const glyph = FONT[word[li]];
         for (let gy = 0; gy < 7; gy++) {
