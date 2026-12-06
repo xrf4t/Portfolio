@@ -1,3 +1,29 @@
+// Theme Toggle (Dark / Light Mode)
+const themeToggle = document.getElementById("theme-toggle");
+const themeToggleMobile = document.getElementById("theme-toggle-mobile");
+const themeIcon = document.getElementById("theme-icon");
+const themeLabel = document.getElementById("theme-label");
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("irfat_theme", theme);
+  const isLight = theme === "light";
+  if (themeIcon) themeIcon.textContent = isLight ? "☾" : "☀";
+  if (themeLabel) themeLabel.textContent = isLight ? "Dark" : "Light";
+  if (themeToggleMobile) themeToggleMobile.textContent = isLight ? "☾" : "☀";
+}
+
+applyTheme(localStorage.getItem("irfat_theme") || "dark");
+
+[themeToggle, themeToggleMobile].forEach((btn) => {
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme") || "dark";
+    applyTheme(current === "dark" ? "light" : "dark");
+    window.dispatchEvent(new Event("resize"));
+  });
+});
+
 // Navbar scroll state + bottom progress bar
 const navbar = document.getElementById("navbar");
 const navProgress = document.getElementById("nav-progress");
@@ -168,8 +194,11 @@ function initPortraitCanvas() {
           const lum = Math.min(1, Math.pow((rawLum - 0.12) / 0.88, 0.78) * 1.22);
           const px = x * step + step * 0.5;
           const py = y * step + step * 0.5;
-          const tone = Math.min(255, Math.floor(115 + lum * 140));
-          const blue = Math.min(255, tone + 14);
+          const isLight = document.documentElement.getAttribute("data-theme") === "light";
+          const tone = isLight
+            ? Math.max(15, Math.floor(145 - lum * 130))
+            : Math.min(255, Math.floor(115 + lum * 140));
+          const blue = isLight ? tone + 8 : Math.min(255, tone + 14);
           tiles.push({
             ox: px,
             oy: py,
@@ -446,14 +475,17 @@ function initGame() {
   function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+    const isLight = document.documentElement.getAttribute("data-theme") === "light";
     for (let i = 0; i < bricks.length; i++) {
       const b = bricks[i];
-      ctx.fillStyle = b.alive ? "#f2efe9" : "rgba(242, 239, 233, 0.07)";
+      ctx.fillStyle = b.alive
+        ? isLight ? "#16150f" : "#f2efe9"
+        : isLight ? "rgba(22, 21, 15, 0.08)" : "rgba(242, 239, 233, 0.07)";
       ctx.fillRect(b.x, b.y, b.w, b.h);
     }
 
     // Rounded pill paddle
-    ctx.fillStyle = "#e8e4dc";
+    ctx.fillStyle = isLight ? "#16150f" : "#e8e4dc";
     ctx.beginPath();
     ctx.roundRect(paddleX, canvas.height - 34, paddleW, paddleH, paddleH / 2);
     ctx.fill();
@@ -461,7 +493,7 @@ function initGame() {
     // Ball
     ctx.beginPath();
     ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
-    ctx.fillStyle = "#e8e4dc";
+    ctx.fillStyle = isLight ? "#16150f" : "#e8e4dc";
     ctx.fill();
 
     if (!running) return;
@@ -502,6 +534,7 @@ function initGame() {
 
   buildWordBricks();
   draw();
+  window.addEventListener("resize", () => { if (!running) draw(); });
 
   playBtn.addEventListener("click", () => {
     if (!running) {
